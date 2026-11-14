@@ -16,7 +16,7 @@ export const siteConfig = {
   description:
     "Full-Stack Engineer in Germany with 5+ years building web and mobile products with TypeScript, React, Next.js, Node.js, NestJS and React Native.",
   locale: "en_GB",
-  location: { locality: "Sangerhausen", country: "DE" },
+  location: { locality: "Berlin", country: "DE" },
   keywords: [
     "Illia Kryvoshchenkov",
     "Full-Stack Engineer",
@@ -45,7 +45,7 @@ export const siteConfig = {
     "MQTT",
     "WebSockets",
   ],
-  email: "mailto:illiakryvoshchenkov@gmail.com",
+  email: "mailto:illyakrivoshchenkov@gmail.com",
   linkedin: "https://www.linkedin.com/in/illia-kryvoshchenkov/",
   github: "https://github.com/Illias42",
   cv: "/documents/Illia_Kryvoshchenkov_Full_Stack_Engineer.pdf",
