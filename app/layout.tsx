@@ -19,6 +19,12 @@ export const metadata: Metadata = {
   category: "technology",
   alternates: { canonical: "/" },
   formatDetection: { telephone: false, address: false, email: false },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
   robots: {
     index: true,
     follow: true,
