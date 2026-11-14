@@ -65,10 +65,11 @@
               "!@/entities/*/@x/*",
               "@/features/*/*",
               "@/features/*/*/**",
+              "!@/features/*/index.server",
               "@/widgets/*/*",
               "@/widgets/*/*/**"
             ],
-            "message": "FSD: import a slice only through its public API (`@/<layer>/<slice>`), never a deep path."
+            "message": "FSD: import a slice only through its public API (`@/<layer>/<slice>`, or `@/features/<slice>/index.server` for route handlers), never a deep path."
           }
         ]
       }
@@ -135,7 +136,7 @@
     "import/no-unassigned-import": [
       "warn",
       {
-        "allow": ["**/*.css"]
+        "allow": ["**/*.css", "server-only"]
       }
     ]
   },

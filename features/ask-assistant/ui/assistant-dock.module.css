@@ -1,0 +1,67 @@
+.dock {
+  position: fixed;
+  z-index: 40;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: stretch;
+  height: 46px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-background);
+  box-shadow: 0 12px 32px -24px var(--color-backdrop);
+  color: var(--color-foreground);
+}
+
+.ask,
+.talk {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: color var(--duration-micro) var(--ease-out-expo);
+}
+.ask {
+  gap: 12px;
+  padding: 0 18px 0 22px;
+  font-size: 14px;
+  font-weight: var(--display-weight);
+  letter-spacing: -0.01em;
+}
+.arrow {
+  font-size: 11px;
+  color: var(--color-earth);
+  transition: transform var(--duration-link) var(--ease-out-expo);
+}
+.ask:hover .arrow {
+  transform: translate(2px, -2px);
+}
+.talk {
+  justify-content: center;
+  width: 50px;
+  border-left: 1px solid var(--color-line);
+  color: var(--color-muted);
+}
+.talk:hover {
+  color: var(--color-accent);
+}
+.ask:focus-visible,
+.talk:focus-visible {
+  outline: 1px solid var(--color-foreground);
+  outline-offset: -5px;
+  border-radius: 999px;
+}
+
+@media (min-width: 761px) {
+  .dock {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .ask:hover .arrow {
+    transition: none;
+    transform: none;
+  }
+}

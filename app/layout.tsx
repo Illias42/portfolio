@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 import { fontMono, fontSans, fontScript } from "@/_app/fonts";
 import { MotionProvider } from "@/_app/providers";
+import { AssistantDock } from "@/features/ask-assistant";
 import { siteConfig, staticPalette } from "@/shared/config";
 
 import "@/_app/styles/globals.css";
@@ -55,6 +56,7 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
         <MotionProvider>
           {children}
           {modal}
+          <AssistantDock />
         </MotionProvider>
         <ClarityScript />
         <GaScripts />

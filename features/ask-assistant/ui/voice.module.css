@@ -1,0 +1,332 @@
+.overlay {
+  --sun: clamp(120px, 32vw, 200px);
+
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--page-gutter) max(28px, env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.label,
+.caption,
+.controlLabel,
+.mail {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: var(--page-max);
+  padding-top: max(24px, env(safe-area-inset-top));
+}
+.label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--color-earth);
+}
+.headerRule {
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color var(--duration-micro) var(--ease-out-expo);
+}
+.close:hover {
+  color: var(--color-foreground);
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vh, 52px);
+  width: 100%;
+}
+
+/* Horizon scene */
+.horizonScene {
+  position: relative;
+  width: min(760px, 100%);
+  height: calc(var(--sun) * 1.25);
+}
+.sunClip {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: var(--sun);
+  height: var(--sun);
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+.sun {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-sun);
+}
+.horizonLine {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-dune-line);
+}
+.ticks {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--sun) * 0.9);
+  transform: translateY(-50%);
+}
+.tick {
+  width: 1px;
+  height: 100%;
+  background: var(--color-foreground);
+  transform: scaleY(0.04);
+}
+.reflection {
+  position: absolute;
+  top: calc(50% + 10px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: var(--sun);
+  transform: translateX(-50%);
+}
+.reflection span {
+  height: 2px;
+  background: var(--color-sun);
+  opacity: 0.55;
+}
+.reflection span:nth-child(1) {
+  width: 62%;
+}
+.reflection span:nth-child(2) {
+  width: 38%;
+  opacity: 0.4;
+}
+.reflection span:nth-child(3) {
+  width: 18%;
+  opacity: 0.25;
+}
+.horizonScene[data-blocked] .sun,
+.horizonScene[data-blocked] .reflection span {
+  background: var(--color-haze);
+}
+
+.copy {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 7.5rem;
+}
+.exchange {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 40rem;
+  text-align: center;
+}
+.caption {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--color-earth);
+}
+.transcript {
+  max-width: 28ch;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: var(--display-weight);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.reply {
+  max-width: 46ch;
+  margin-top: 6px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+}
+.controlCircle {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--color-warm);
+  border-radius: 50%;
+  color: var(--color-foreground);
+  transition:
+    background-color var(--duration-micro) var(--ease-out-expo),
+    border-color var(--duration-micro) var(--ease-out-expo),
+    color var(--duration-micro) var(--ease-out-expo);
+}
+.control:hover .controlCircle,
+.control[data-state="recording"] .controlCircle {
+  border-color: var(--color-foreground);
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+.controlLabel {
+  min-width: 15em;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-align: left;
+}
+
+.blocked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 34rem;
+  text-align: center;
+}
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: none;
+}
+.mailArrow {
+  font-size: 11px;
+}
+
+.engines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+}
+.engineRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.engineCaption {
+  margin-right: 10px;
+  color: var(--color-earth);
+}
+.engineItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.slash {
+  color: var(--color-line);
+}
+.engine {
+  position: relative;
+  padding-bottom: 5px;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color var(--duration-micro) var(--ease-out-expo);
+}
+.engine::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-link) var(--ease-out-expo);
+}
+.engine:hover {
+  color: var(--color-foreground);
+}
+.engine:has(input:checked) {
+  color: var(--color-foreground);
+}
+.engine:has(input:checked)::after {
+  transform: scaleX(1);
+}
+.engine:has(input:focus-visible) {
+  outline: 1px solid var(--color-foreground);
+  outline-offset: 4px;
+}
+.engineHint {
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engine::after {
+    transition: none;
+  }
+}
+
+.close:focus-visible,
+.control:focus-visible,
+.mail:focus-visible {
+  outline: 1px solid var(--color-foreground);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .controlLabel {
+    min-width: 0;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
