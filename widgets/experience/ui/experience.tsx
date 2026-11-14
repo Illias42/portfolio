@@ -1,9 +1,9 @@
+import { roles } from "@/entities/profile";
 import { sections, siteConfig } from "@/shared/config";
 import { RevealGroup, RevealItem, RevealRule } from "@/shared/ui/reveal";
 import { SectionHeader } from "@/shared/ui/section-header";
 import { TextLink } from "@/shared/ui/text-link";
 
-import { roles } from "../model/roles";
 import { RevealMarker } from "./reveal";
 import { SeaCanvas } from "./sea-canvas";
 

@@ -5,7 +5,6 @@ export interface Role {
   title: string;
   domains: readonly string[];
   summary: string;
-  /** Open-source work delivered as part of the role. */
   openSource?: { project: string; href: string; summary: string };
   current: boolean;
 }

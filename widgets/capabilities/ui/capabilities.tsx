@@ -1,10 +1,9 @@
 import Image from "next/image";
 
+import { capabilityFocus, capabilityGroups } from "@/entities/profile";
 import { sections } from "@/shared/config";
 import { RevealGroup, RevealItem } from "@/shared/ui/reveal";
 import { SectionHeader } from "@/shared/ui/section-header";
-
-import { capabilityFocus, capabilityGroups } from "../model/capabilities";
 
 import styles from "./capabilities.module.css";
 
