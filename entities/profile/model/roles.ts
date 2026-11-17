@@ -14,10 +14,10 @@ export const roles: readonly Role[] = [
     id: "kevych",
     period: { start: "2024-01", end: "", label: "Jan 2024 – Present" },
     company: "Kevych Solutions",
-    title: "Full Stack Engineer",
+    title: "Full-Stack Engineer",
     domains: ["Telecom", "Mobility", "IoT", "Healthcare", "ERP"],
     summary:
-      "Built backend services across telecom, mobility and IoT, plus React and Next.js admin dashboards and partners pages. Architecture standards, production delivery and backend mentoring.",
+      "Architected a telecom provisioning platform for ~1M users and built backend services for mobility, IoT and analytics, plus React and Next.js admin and self-service dashboards. Mentored 3 backend engineers and shaped architecture standards.",
     // openSource: {
     //   project: "GrowthBook PHP SDK",
     //   href: "https://github.com/growthbook/growthbook-php",
@@ -30,10 +30,10 @@ export const roles: readonly Role[] = [
     id: "appexoft",
     period: { start: "2021-07", end: "2024-01", label: "Jul 2021 – Jan 2024" },
     company: "Appexoft",
-    title: "Full Stack Engineer",
+    title: "Full-Stack Engineer",
     domains: ["Computer vision", "Retail", "Mobile"],
     summary:
-      "Built React Native and Node.js products for fuel-price recognition and retail pricing, including mobile POS price updates.",
+      "Built backend and React Native features for an AI-powered computer-vision product that reads competitor fuel prices, plus mobile POS price updates for retailers.",
     current: false,
   },
 ];

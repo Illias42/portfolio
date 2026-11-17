@@ -8,7 +8,7 @@ export const telecomCase: CaseStudyContent = {
       title: "Overview",
       lead: "The backend of a telecom product used by around one million people: eSIMs, phone numbers, calls and VPN.",
       paragraphs: [
-        "I joined as the second backend engineer, ran the backend on my own for a period, and later shared it with one other developer. Over that time I designed and shipped the services for eSIM and number provisioning, call routing, VPN and business self-service.",
+        "I architected the provisioning platform and led its backend development: eSIM and number provisioning, call routing, VPN and business self-service, plus the React and Next.js dashboards on top of it. For most of that time the backend team was one or two engineers.",
         "The backend is NestJS on GCP Cloud Run. Calls run through Asterisk and external SIP/VoIP providers.",
       ],
     },
@@ -81,7 +81,7 @@ export const telecomCase: CaseStudyContent = {
         "eSIM and phone-number provider integrations that survive timeouts, partial failures and retries.",
         "The Asterisk setup for calls through SIP/VoIP providers, with numbers and routing managed from the backend.",
         "WireGuard VPN provisioning: key and config issuance and server management.",
-        "The business self-service dashboard and public API for accounts, provisioning and usage.",
+        "The business self-service dashboard (React, Next.js) and public API for accounts, provisioning and usage, plus internal admin dashboards.",
       ],
     },
     {
@@ -101,6 +101,8 @@ export const telecomCase: CaseStudyContent = {
         "Node.js",
         "TypeScript",
         "NestJS",
+        "React",
+        "Next.js",
         "GCP Cloud Run",
         "Asterisk",
         "SIP / VoIP",

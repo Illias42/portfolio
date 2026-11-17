@@ -1,29 +1,24 @@
-const FALLBACK_SITE_URL = "http://localhost:3000";
-
-function resolveSiteUrl(): string {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  return vercel ? `https://${vercel}` : FALLBACK_SITE_URL;
-}
+const PRODUCTION_SITE_URL = "https://illiakryvoshchenkov.dev";
 
 export const siteConfig = {
-  url: resolveSiteUrl(),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? PRODUCTION_SITE_URL).replace(/\/$/, ""),
   name: "Illia Kryvoshchenkov",
   shortName: "Illia K.",
-  jobTitle: "Full-Stack Engineer",
-  title: "Illia Kryvoshchenkov | Full-Stack Engineer in Germany",
+  jobTitle: "Backend Engineer",
+  title: "Illia Kryvoshchenkov | Backend Engineer (Node.js, TypeScript) in Berlin",
   description:
-    "Full-Stack Engineer in Germany with 5+ years building web and mobile products with TypeScript, React, Next.js, Node.js, NestJS and React Native.",
+    "Backend engineer in Berlin with 5+ years of Node.js and TypeScript: APIs, provider integrations and real-time systems, plus React and React Native.",
   locale: "en_GB",
   location: { locality: "Berlin", country: "DE" },
   keywords: [
     "Illia Kryvoshchenkov",
-    "Full-Stack Engineer",
-    "Full-Stack Developer Germany",
+    "Backend Engineer",
+    "Backend Engineer Berlin",
+    "Node.js Developer Berlin",
     "TypeScript",
     "Node.js",
     "NestJS",
+    "PostgreSQL",
     "React",
     "Next.js",
     "React Native",

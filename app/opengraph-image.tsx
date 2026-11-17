@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return renderOgCard({
-    eyebrow: siteConfig.jobTitle,
+    eyebrow: `${siteConfig.jobTitle} · Node.js · TypeScript`,
     title: ["Illia", "Kryvoshchenkov"],
     footer: "Germany · TypeScript · Node.js · React",
   });

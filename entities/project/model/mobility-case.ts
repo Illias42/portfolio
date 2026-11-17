@@ -59,7 +59,7 @@ export const mobilityCase: CaseStudyContent = {
       title: "Impact",
       highlight: "From firefighting to shipping.",
       paragraphs: [
-        "The team's time moved from fixing recurring legacy issues back to shipping product features, with live ride tracking built into the backend rather than bolted on.",
+        "Recurring production incidents dropped from several a week to several a month. The team's time moved from firefighting back to shipping product features, with live ride tracking built into the backend rather than bolted on.",
       ],
     },
     {

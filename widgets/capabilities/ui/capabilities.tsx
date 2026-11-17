@@ -41,8 +41,8 @@ export function Capabilities() {
             </RevealItem>
             <RevealItem>
               <p className={styles.description}>
-                I work across the stack to design, build and scale products — from AI-powered
-                features to real-time platforms and modern web and mobile applications.
+                I design, build and run backend systems: APIs, provider integrations and real-time
+                platforms. When the product needs it, I build the web and mobile apps on top.
               </p>
             </RevealItem>
           </RevealGroup>

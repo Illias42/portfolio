@@ -42,7 +42,7 @@ export function Hero() {
       </header>
       <div className={styles.sideLabel}>ILLIA KRYVOSHCHENKOV</div>
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>FULL-STACK ENGINEER · 5+ YEARS</p>
+        <p className={styles.eyebrow}>BACKEND ENGINEER · NODE.JS &amp; TYPESCRIPT · 5+ YEARS</p>
         <h1 id="hero-title">
           Building the engine
           <br />
@@ -51,12 +51,12 @@ export function Hero() {
           experience.
         </h1>
         <p className={styles.description}>
-          React interfaces. Node.js services. React Native apps.
-          <br className={styles.desktopBreak} /> I build and ship products end to end.
+          Node.js services and provider integrations that hold up in production.
+          <br className={styles.desktopBreak} /> React and React Native when the product needs them.
         </p>
         <p className={styles.stack}>
-          TYPESCRIPT <span>/</span> REACT <span>/</span> NEXT.JS <span>/</span> NODE.JS{" "}
-          <span>/</span> NESTJS
+          TYPESCRIPT <span>/</span> NODE.JS <span>/</span> NESTJS <span>/</span> REACT{" "}
+          <span>/</span> NEXT.JS <span>/</span> POSTGRESQL
         </p>
       </div>
       <div className={styles.location}>
@@ -75,7 +75,7 @@ export function Hero() {
         <span>Explore selected work</span>
       </a>
       <p className={styles.signature}>
-        ILLIA KRYVOSHCHENKOV<span>WEB / MOBILE / CLOUD</span>
+        ILLIA KRYVOSHCHENKOV<span>APIS / INTEGRATIONS / REAL-TIME</span>
       </p>
     </HeroMotion>
   );

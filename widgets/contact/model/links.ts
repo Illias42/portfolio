@@ -39,4 +39,4 @@ export const contactLinks: readonly ContactLink[] = [
   },
 ];
 
-export const contactFocus = ["Full-Stack", "Backend", "Product Engineering"] as const;
+export const contactFocus = ["Backend", "Full-stack", "Product engineering"] as const;

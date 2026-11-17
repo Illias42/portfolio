@@ -8,7 +8,7 @@ export const connectedDevicesCase: CaseStudyContent = {
       title: "Overview",
       lead: "When the backend sends a command, a physical device somewhere has to act on it.",
       paragraphs: [
-        "I integrated MQTT-based device control through AWS IoT Core, so connected devices can be managed remotely and in real time from the product.",
+        "I built MQTT-based remote control for about 1,000 connected devices through AWS IoT Core, so they can be managed remotely and in real time from the product.",
       ],
     },
     {
@@ -53,9 +53,9 @@ export const connectedDevicesCase: CaseStudyContent = {
     {
       number: "05",
       title: "Impact",
-      highlight: "Remote control, in real time.",
+      highlight: "~1,000 devices, controlled in real time.",
       paragraphs: [
-        "Connected devices are managed remotely through the product, with commands delivered in real time over MQTT and AWS IoT Core.",
+        "About 1,000 connected devices are managed remotely through the product, with commands delivered in real time over MQTT and AWS IoT Core.",
       ],
     },
     { number: "06", title: "Stack", stack: ["Node.js", "TypeScript", "MQTT", "AWS IoT Core"] },

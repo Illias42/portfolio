@@ -8,7 +8,7 @@ export const computerVisionCase: CaseStudyContent = {
       title: "Overview",
       lead: "Fuel retailers set prices against competitors whose prices exist only on roadside signs.",
       paragraphs: [
-        "At Appexoft I built mobile and backend parts of a computer-vision product that reads competitor fuel prices from that signage. I also built the pricing app retailers use to act on the data: monitor competitors and update their own POS prices from a phone.",
+        "At Appexoft I built backend and mobile features for an AI-powered computer-vision product that reads competitor fuel prices from that signage, and for the pricing app retailers use to act on the data: monitor competitors and update their own POS prices from a phone.",
       ],
     },
     {
@@ -18,7 +18,6 @@ export const computerVisionCase: CaseStudyContent = {
       bullets: [
         "The input is a photo of a physical sign, so it has to get from the device into the system and become structured price data.",
         "Competitor data is only worth something if a retailer can act on it right away, not days later in a report.",
-        "The apps ran on iOS and Android with paid subscriptions, and the existing codebases had critical production bugs.",
       ],
     },
     {
@@ -44,14 +43,6 @@ export const computerVisionCase: CaseStudyContent = {
         {
           title: "Pricing management app",
           body: "Real-time competitor price monitoring, plus direct POS price updates from mobile devices, so retailers see a change and respond in the same place.",
-        },
-        {
-          title: "Subscriptions with RevenueCat",
-          body: "In-app purchases and subscriptions on iOS and Android through one RevenueCat integration, instead of two separate store billing implementations.",
-        },
-        {
-          title: "Production stabilization",
-          body: "Fixed critical production bugs and refactored legacy mobile and backend code, so new features no longer shipped on top of broken foundations.",
         },
       ],
     },
