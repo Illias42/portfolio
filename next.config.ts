@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
       ],
     },
   ],
+  redirects: async () => [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "illiakryvoshchenkov.vercel.app" }],
+      destination: "https://illiakryvoshchenkov.dev/:path*",
+      permanent: true,
+    },
+  ],
 };
 
 export default nextConfig;

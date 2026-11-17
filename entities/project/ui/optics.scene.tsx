@@ -10,7 +10,6 @@ import {
   MeshPhysicalMaterial,
   SRGBColorSpace,
   Vector3,
-  type Mesh,
   type MeshBasicMaterial,
   type PointLight,
   type RectAreaLight,
@@ -20,12 +19,7 @@ import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUnifo
 import type { Rgb01 } from "@/shared/lib";
 
 import { opticsConfig, type Vec3 } from "../config/optics";
-import {
-  beamFragment,
-  beamVertex,
-  scanUniforms as uniforms,
-  scanGlass,
-} from "../lib/optics-shaders";
+import { scanUniforms as uniforms, scanGlass } from "../lib/optics-shaders";
 import { cornersTexture, fragmentTexture } from "../lib/optics-textures";
 
 export interface OpticsPalette {
@@ -64,29 +58,38 @@ const {
   camera: lens,
   thickness,
 } = opticsConfig;
-const BEAM_LAYER = 1;
 const tint = (rgb: Rgb01) => new Color().setRGB(...rgb, SRGBColorSpace);
 const WHITE = new Color(1, 1, 1);
 const centre = new Vector3(0, extent.centreY, 0);
 const eye = new Vector3();
 const lookAt = new Vector3();
-const probe = new Vector3();
-const cycleLength = scan.traverse + scan.pause;
 const SLOTS = 3;
 const primaryIndex = planes.findIndex((plane) => plane.primary);
-const beamOrder = primaryIndex * SLOTS + SLOTS - 0.5;
 const primaryFragment = planes[primaryIndex]?.fragment;
-const euler = new Euler();
-const offset = new Vector3();
+const yawCos = Math.cos(opticsConfig.yaw);
+const yawSin = Math.sin(opticsConfig.yaw);
+
+function worldX(plane: PlaneSpec, spread: number, dx = 0) {
+  const [x, z] = plane.station;
+  return (x + dx) * yawCos + z * spread * yawSin;
+}
 
 function fragmentWorldX(spread: number) {
   const plane = planes[primaryIndex];
-  if (!plane?.fragment) return 0;
-  const [x, z] = plane.station;
-  return probe
-    .set(plane.fragment.offset[0], plane.fragment.offset[1], 0)
-    .add(offset.set(x, opticsConfig.baseline + plane.size[1] / 2, z * spread))
-    .applyEuler(euler.set(0, opticsConfig.yaw, 0)).x;
+  return plane?.fragment ? worldX(plane, spread, plane.fragment.offset[0]) : 0;
+}
+
+const scanEnd = scan.travel + scan.hold;
+const scanLength = scanEnd + scan.pause;
+
+function scanXAt(exit: number, time: number) {
+  const t = Math.min(time / scan.travel, 1);
+  return MathUtils.lerp(scan.from, exit, Math.sin((t * Math.PI) / 2));
+}
+
+function scanTimeAt(exit: number, x: number) {
+  const t = MathUtils.clamp((x - scan.from) / (exit - scan.from), 0, 1);
+  return (Math.asin(t) * 2 * scan.travel) / Math.PI;
 }
 
 function AreaLight({
@@ -185,7 +188,6 @@ function CameraRig({
     base.current.copy(aim.current).addScaledVector(toCamera, distance);
     camera.position.copy(base.current);
     camera.lookAt(aim.current);
-    camera.layers.enable(BEAM_LAYER);
   }, [camera, size, variant, compact]);
 
   useFrame((state, delta) => {
@@ -381,7 +383,6 @@ function GlassPlane({
 
 function Sculpture({ palette, compact, parallax, animate, variant, fontFamily }: Props) {
   const invalidate = useThree((state) => state.invalidate);
-  const beam = useRef<Mesh>(null);
   const light = useRef<PointLight>(null);
   const textRef = useRef<MeshBasicMaterial>(null);
   const cornersRef = useRef<MeshBasicMaterial>(null);
@@ -406,9 +407,11 @@ function Sculpture({ palette, compact, parallax, animate, variant, fontFamily }:
     [palette],
   );
   const spread = variant === "case" && !compact ? opticsConfig.caseSpread : 1;
-  const shown = planes.filter((plane) => !compact || plane.compact);
-
-  const scanX = (progress: number) => MathUtils.lerp(scan.from, scan.to, progress);
+  const shown = useMemo(() => planes.filter((plane) => !compact || plane.compact), [compact]);
+  const exit = useMemo(
+    () => Math.max(...shown.map((plane) => worldX(plane, spread, plane.size[0] / 2))),
+    [shown, spread],
+  );
 
   useLayoutEffect(() => {
     uniforms.uScanColor.value.copy(colors.amber);
@@ -420,8 +423,7 @@ function Sculpture({ palette, compact, parallax, animate, variant, fontFamily }:
     targetX.current = fragmentX;
     if (animate) return;
     const park = fragmentX + scan.park.offset;
-    cycle.current =
-      MathUtils.clamp((park - scan.from) / (scan.to - scan.from), 0, 1) * scan.traverse;
+    cycle.current = scanTimeAt(exit, park);
     uniforms.uScanX.value = park;
     uniforms.uScanFade.value = 1;
     fade.current = 1;
@@ -429,27 +431,21 @@ function Sculpture({ palette, compact, parallax, animate, variant, fontFamily }:
     if (textRef.current && primaryFragment)
       textRef.current.opacity = primaryFragment.opacity[1] * scan.park.opacity;
     if (cornersRef.current) cornersRef.current.opacity = corners.opacity[1];
-    if (beam.current) beam.current.position.x = park;
     if (light.current) {
       light.current.position.x = park;
       light.current.intensity = scan.light.intensity;
     }
     invalidate();
-  }, [animate, spread, invalidate]);
+  }, [animate, spread, exit, invalidate]);
 
   useFrame((_, delta) => {
     if (!animate || !primaryFragment) return;
-    cycle.current = (cycle.current + delta) % cycleLength;
-    const progress = Math.min(cycle.current / scan.traverse, 1);
-    const x = scanX(progress);
-    const inside = cycle.current < scan.traverse;
-    const visible = inside
-      ? MathUtils.smoothstep(progress, 0, 0.1) * (1 - MathUtils.smoothstep(progress, 0.88, 1))
-      : 0;
-    fade.current = MathUtils.damp(fade.current, visible, scan.damping.fade, delta);
+    cycle.current = (cycle.current + delta) % scanLength;
+    const x = scanXAt(exit, cycle.current);
+    const inside = cycle.current < scanEnd;
+    fade.current = MathUtils.damp(fade.current, inside ? 1 : 0, scan.damping.fade, delta);
     uniforms.uScanX.value = x;
     uniforms.uScanFade.value = fade.current;
-    if (beam.current) beam.current.position.x = x;
     if (light.current) {
       light.current.position.x = x;
       light.current.intensity = scan.light.intensity * fade.current;
@@ -457,7 +453,7 @@ function Sculpture({ palette, compact, parallax, animate, variant, fontFamily }:
 
     const dx = (x - targetX.current) / scan.reach;
     const lit = Math.exp(-dx * dx) * fade.current;
-    const passed = !inside || x > targetX.current;
+    const passed = !inside || x >= targetX.current;
     const { settle, forget } = scan.damping;
     memory.current = MathUtils.damp(
       memory.current,
@@ -510,23 +506,6 @@ function Sculpture({ palette, compact, parallax, animate, variant, fontFamily }:
         color={colors.shade}
         frames={1}
       />
-      <mesh
-        ref={beam}
-        position={[scan.from, extent.centreY, 0]}
-        renderOrder={beamOrder}
-        layers={BEAM_LAYER}
-      >
-        <planeGeometry args={[scan.beam.width, scan.beam.height]} />
-        <shaderMaterial
-          uniforms={uniforms}
-          vertexShader={beamVertex}
-          fragmentShader={beamFragment}
-          transparent
-          depthTest={false}
-          depthWrite={false}
-          toneMapped={false}
-        />
-      </mesh>
       <pointLight
         ref={light}
         position={[scan.from, extent.centreY + 0.2, -0.2]}

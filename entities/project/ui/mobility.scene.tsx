@@ -63,22 +63,18 @@ function glassFinish(palette: MobilityPalette, compact: boolean) {
         color: tint,
         roughness: 0.06,
         metalness: 0,
-        clearcoat: 1,
-        clearcoatRoughness: 0.04,
         transparent: true,
-        opacity: 0.42,
+        opacity: 0.65,
       }
     : {
         color: tint,
         roughness: 0.04,
         metalness: 0,
         transmission: 1,
-        thickness: 0.35,
-        ior: 1.47,
+        thickness: 0.1,
+        ior: 1.8,
         attenuationColor: color(palette.warm),
         attenuationDistance: 2.5,
-        clearcoat: 1,
-        clearcoatRoughness: 0.03,
         specularIntensity: 1,
       };
 }
@@ -91,17 +87,17 @@ function cableFinish(
   if (finish === "glass") return glassFinish(palette, compact);
   if (finish === "satin") {
     return {
-      color: color(palette.pearl).lerp(color(palette.sun), 0.22),
-      roughness: 0.22,
-      metalness: 0.35,
-      clearcoat: 0.7,
+      color: color(palette.pearl).lerp(color(palette.sun), 0.35),
+      roughness: 0.2,
+      metalness: 0.95,
+      clearcoat: 0.6,
       clearcoatRoughness: 0.12,
     };
   }
   return {
     color: color(palette.pearl),
-    roughness: 0.3,
-    metalness: 0,
+    roughness: 0.26,
+    metalness: 0.6,
     clearcoat: 0.8,
     clearcoatRoughness: 0.15,
     sheen: 0.6,
@@ -120,16 +116,16 @@ function beadFinish(finish: BeadFinish, palette: MobilityPalette, compact: boole
     case "gold":
       return {
         color: color(palette.amber).multiplyScalar(0.8),
-        roughness: 0.22,
-        metalness: 0.75,
+        roughness: 0.18,
+        metalness: 1,
         clearcoat: 0.8,
         clearcoatRoughness: 0.1,
       };
     case "champagne":
       return {
         color: pearl.clone().lerp(color(palette.warm), 0.35),
-        roughness: 0.28,
-        metalness: 0.1,
+        roughness: 0.22,
+        metalness: 0.85,
         clearcoat: 1,
         clearcoatRoughness: 0.08,
         iridescence: 0.9,
@@ -139,24 +135,24 @@ function beadFinish(finish: BeadFinish, palette: MobilityPalette, compact: boole
     case "silver":
       return {
         color: color(palette.metal).lerp(pearl, 0.5),
-        roughness: 0.3,
-        metalness: 0.8,
+        roughness: 0.16,
+        metalness: 1,
         clearcoat: 0.3,
         clearcoatRoughness: 0.2,
       };
     case "graphite":
       return {
         color: color(palette.metal).multiplyScalar(0.55),
-        roughness: 0.26,
-        metalness: 0.7,
+        roughness: 0.2,
+        metalness: 1,
         clearcoat: 0.6,
         clearcoatRoughness: 0.12,
       };
     case "pearl":
       return {
         color: pearl,
-        roughness: 0.45,
-        metalness: 0,
+        roughness: 0.3,
+        metalness: 0.5,
         clearcoat: 0.5,
         clearcoatRoughness: 0.2,
       };
@@ -277,7 +273,9 @@ function Lanes({ palette, animate, compact, variant, labelTargets }: Props) {
     .map((lane, index) => ({ lane, index, curve: laneCurves[index] }))
     .filter(({ lane }) => !compact || lane.compact);
   const visibleBeads = beads.filter((bead) => !compact || lanes[bead.lane]?.compact);
-  const segments = compact ? 96 : 160;
+  const segments = compact ? 128 : 256;
+  const radial = compact ? 16 : 24;
+  const floorY = view.baseY - 0.2;
 
   const anchors: LabelAnchor[] = [
     {
@@ -334,8 +332,42 @@ function Lanes({ palette, animate, compact, variant, labelTargets }: Props) {
       <color attach="background" args={[backdrop]} />
       <fog attach="fog" args={[backdrop, mobilityConfig.fog.near, mobilityConfig.fog.far]} />
       <ambientLight intensity={0.7} />
-      <directionalLight position={[-3, 5, 4]} intensity={2} color={color(palette.warm)} />
+      <directionalLight
+        position={[-3, 5, 4]}
+        intensity={2}
+        color={color(palette.warm)}
+        castShadow
+        shadow-mapSize={compact ? 1024 : 2048}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.02}
+        shadow-radius={4}
+        shadow-camera-left={-5.5}
+        shadow-camera-right={5.5}
+        shadow-camera-top={5.5}
+        shadow-camera-bottom={-5.5}
+        shadow-camera-near={1}
+        shadow-camera-far={16}
+      />
       <Environment resolution={compact ? 128 : 256}>
+        <color attach="background" args={[backdrop.clone().multiplyScalar(0.35)]} />
+        <Lightformer
+          intensity={0.25}
+          position={[0, -4, 0]}
+          scale={[20, 20, 1]}
+          color={color(palette.metal)}
+        />
+        <Lightformer
+          intensity={3}
+          position={[0, 5, 0]}
+          scale={[12, 0.6, 1]}
+          color={color(palette.pearl)}
+        />
+        <Lightformer
+          intensity={2}
+          position={[0, 1.5, -6]}
+          scale={[14, 0.4, 1]}
+          color={color(palette.warm)}
+        />
         <Lightformer
           intensity={4}
           position={[-3, 4, 3]}
@@ -353,13 +385,18 @@ function Lanes({ palette, animate, compact, variant, labelTargets }: Props) {
       </Environment>
       <group ref={sculpture} scale={view.scale} position={[0, view.baseY, 0]}>
         {visible.map(({ lane, index, curve }) => (
-          <mesh key={index}>
-            <tubeGeometry args={[curve, segments, lane.radius, 12, false]} />
+          <mesh key={index} castShadow receiveShadow>
+            <tubeGeometry args={[curve, segments, lane.radius, radial, false]} />
             <meshPhysicalMaterial {...cableFinish(lane.finish, palette, compact)} />
           </mesh>
         ))}
         {visibleBeads.map((bead) => (
-          <mesh key={`${bead.lane}-${bead.t}`} position={laneCurves[bead.lane]?.getPointAt(bead.t)}>
+          <mesh
+            key={`${bead.lane}-${bead.t}`}
+            position={laneCurves[bead.lane]?.getPointAt(bead.t)}
+            castShadow
+            receiveShadow
+          >
             <sphereGeometry args={[bead.radius, 40, 24]} />
             <meshPhysicalMaterial {...beadFinish(bead.finish, palette, compact)} />
           </mesh>
@@ -370,7 +407,7 @@ function Lanes({ palette, animate, compact, variant, labelTargets }: Props) {
               heroCurve,
               segments,
               (lanes[heroLane]?.radius ?? 0.05) * trail.radiusScale,
-              12,
+              radial,
               false,
             ]}
           />
@@ -416,8 +453,12 @@ function Lanes({ palette, animate, compact, variant, labelTargets }: Props) {
           />
         </mesh>
       </group>
+      <mesh rotation-x={-Math.PI / 2} position={[0, floorY + 0.002, 0]} receiveShadow>
+        <planeGeometry args={[16, 16]} />
+        <shadowMaterial opacity={0.22} color={color(palette.metal)} />
+      </mesh>
       <ContactShadows
-        position={[0, view.baseY - 0.2, 0]}
+        position={[0, floorY, 0]}
         opacity={0.24}
         scale={9}
         blur={2.5}
@@ -436,6 +477,7 @@ export function MobilityScene(props: Props) {
       key={`${props.compact}-${props.variant}`}
       dpr={props.animate ? [1, props.compact ? 1.25 : 1.5] : 1}
       frameloop={props.animate ? "always" : "demand"}
+      shadows="percentage"
       gl={{ alpha: true, antialias: true }}
       camera={{ position: camera.position, fov: view.fov }}
       onCreated={(state) => state.camera.lookAt(...view.target)}

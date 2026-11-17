@@ -61,26 +61,3 @@ export function scanGlass(shader: WebGLProgramParametersWithUniforms) {
     )
     .replace("#include <opaque_fragment>", `${glassShading}\n#include <opaque_fragment>`);
 }
-
-export const beamVertex = /* glsl */ `
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-export const beamFragment = /* glsl */ `
-  uniform vec3 uScanColor;
-  uniform float uScanFade;
-  varying vec2 vUv;
-  void main() {
-    float u = (vUv.x - 0.5) * ${f(scan.beam.width)};
-    float core = exp(-u * u / ${f(scan.core * scan.core * 4.0)});
-    float halo = exp(-u * u / ${f(scan.halo * scan.halo)});
-    float ends = smoothstep(0.0, 0.28, vUv.y) * smoothstep(1.0, 0.62, vUv.y);
-    float glow = (core * 0.7 + halo * 0.3) * ends * uScanFade * ${f(scan.beam.intensity)};
-    vec3 hot = mix(uScanColor, vec3(1.0), core * ${f(scan.beam.hot)});
-    gl_FragColor = vec4(hot, clamp(glow * ${f(scan.beam.alpha)}, 0.0, 1.0));
-  }
-`;
