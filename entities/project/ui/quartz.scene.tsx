@@ -51,7 +51,7 @@ export interface QuartzPalette {
   smoke: Rgb01;
   earth: Rgb01;
 }
-export type QuartzVariant = "card" | "case";
+type QuartzVariant = "card" | "case";
 interface Props {
   palette: QuartzPalette;
   compact: boolean;

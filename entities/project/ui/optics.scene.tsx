@@ -35,7 +35,7 @@ export interface OpticsPalette {
   fill: Rgb01;
   warm: Rgb01;
 }
-export type OpticsVariant = "card" | "case";
+type OpticsVariant = "card" | "case";
 interface Props {
   palette: OpticsPalette;
   compact: boolean;
