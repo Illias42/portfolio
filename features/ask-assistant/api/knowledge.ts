@@ -10,6 +10,7 @@ export function getProfileFacts() {
     role: siteConfig.jobTitle,
     location: profile.location,
     availability: profile.availability,
+    workAuthorization: profile.workAuthorization,
     openTo: profile.focus,
     summary: profile.summary,
     languages: profile.languages,
@@ -28,6 +29,7 @@ export function getExperienceFacts() {
     current: role.current,
     domains: role.domains,
     summary: role.summary,
+    openSource: role.openSource,
   }));
 }
 
@@ -70,6 +72,7 @@ export function getContactFacts() {
     cv: absoluteUrl(siteConfig.cv),
     location: profile.location,
     availability: profile.availability,
+    workAuthorization: profile.workAuthorization,
   };
 }
 
@@ -89,13 +92,14 @@ export function portfolioDigest(): string {
     "",
     `- Location: ${profile.location}`,
     `- Availability: ${profile.availability} (${profile.focus.join(", ")})`,
+    `- Work authorization: ${profile.workAuthorization}`,
     `- Languages: ${profile.languages.join(", ")}`,
     "",
     "## Experience",
     "",
     ...roles.map(
       (role) =>
-        `- ${role.title}, ${role.company} (${role.period.label}) — ${role.domains.join(", ")}. ${role.summary}`,
+        `- ${role.title}, ${role.company} (${role.period.label}) — ${role.domains.join(", ")}. ${role.summary}${role.openSource ? ` Open source: ${role.openSource.project} (${role.openSource.href}) — ${role.openSource.summary}` : ""}`,
     ),
     "",
     "## Case studies",

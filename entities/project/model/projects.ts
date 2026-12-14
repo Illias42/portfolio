@@ -10,7 +10,7 @@ export const projects: readonly Project[] = [
     summary:
       "Architected eSIM, number, call and VPN provisioning for ~1M users, plus the self-service dashboard and API.",
     tech: ["Node.js", "NestJS", "Next.js", "SIP/VoIP", "PostgreSQL", "Redis"],
-    role: "Full-Stack Engineer",
+    role: "Senior Full-Stack Engineer",
     company: "Kevych Solutions",
     visual: "telecom",
     next: "mobility",
@@ -24,7 +24,7 @@ export const projects: readonly Project[] = [
     summary:
       "Led an event-driven refactor of a legacy taxi backend, adding WebSockets for live ride tracking.",
     tech: ["Node.js", "NestJS", "WebSockets"],
-    role: "Full-Stack Engineer",
+    role: "Senior Full-Stack Engineer",
     company: "Kevych Solutions",
     visual: "mobility",
     next: "connected-devices",
@@ -37,7 +37,7 @@ export const projects: readonly Project[] = [
     headline: ["Backend commands,", "physical devices."],
     summary: "Real-time remote control of ~1,000 connected devices over MQTT and AWS IoT Core.",
     tech: ["MQTT", "AWS IoT Core", "Node.js"],
-    role: "Full-Stack Engineer",
+    role: "Senior Full-Stack Engineer",
     company: "Kevych Solutions",
     visual: "quartz",
     next: "computer-vision",
