@@ -33,9 +33,6 @@
 .line {
   display: block;
 }
-.soft {
-  color: var(--color-sand);
-}
 
 .timeline {
   position: relative;
@@ -109,12 +106,27 @@
   font-size: 15px;
   color: var(--color-sand);
 }
-.summary {
+.highlights {
+  display: grid;
+  gap: 8px;
   margin-top: 14px;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--color-night-text);
   text-wrap: pretty;
+}
+.highlights li {
+  position: relative;
+  padding-left: 18px;
+}
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: var(--color-sand);
 }
 .openSource {
   margin-top: 18px;
@@ -122,10 +134,8 @@
   border-left: 1px solid var(--color-sun-dim);
 }
 .openSourceLabel {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--color-sun);
 }
 .openSourceText {
@@ -142,9 +152,9 @@
 .domains {
   margin-top: 14px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.02em;
-  color: var(--color-night-muted);
+  color: var(--color-night-text);
 }
 
 .footer {

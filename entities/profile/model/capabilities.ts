@@ -8,7 +8,16 @@ export const capabilityGroups: readonly CapabilityGroup[] = [
   {
     id: "backend",
     title: "Backend",
-    items: ["TypeScript", "Node.js", "NestJS", "Express", "REST and OpenAPI", "GraphQL", "Jest"],
+    items: [
+      "TypeScript",
+      "Node.js",
+      "NestJS",
+      "Microservices",
+      "Express",
+      "REST and OpenAPI",
+      "GraphQL",
+      "Jest",
+    ],
   },
   {
     id: "real-time",
@@ -30,13 +39,15 @@ export const capabilityGroups: readonly CapabilityGroup[] = [
   },
   {
     id: "cloud",
-    title: "Cloud and DevOps",
+    title: "Cloud, DevOps and observability",
     items: [
       "Google Cloud (Cloud Run)",
       "AWS (Lambda, S3, RDS)",
       "Docker",
       "Kubernetes",
-      "GitHub Actions",
+      "CI/CD pipelines (GitHub Actions)",
+      "Prometheus, Grafana, Alertmanager",
+      "Sentry, Datadog, SigNoz",
       "Cloudflare",
     ],
   },
@@ -47,13 +58,13 @@ export const capabilityGroups: readonly CapabilityGroup[] = [
   },
   {
     id: "practice",
-    title: "Engineering practice",
-    items: ["Architecture standards", "Code review", "Mentoring", "Technical decisions"],
+    title: "Technical leadership",
+    items: [
+      "System design and architecture",
+      "Architecture standards",
+      "Technical decisions and trade-offs",
+      "Code review and mentoring",
+      "Production ownership",
+    ],
   },
 ];
-
-export const capabilityFocus = [
-  "Backend systems",
-  "Real-time infrastructure",
-  "Provider integrations",
-] as const;

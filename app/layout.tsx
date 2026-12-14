@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
-import { fontMono, fontSans, fontScript } from "@/_app/fonts";
+import { fontMono, fontSans } from "@/_app/fonts";
 import { MotionProvider } from "@/_app/providers";
 import { AssistantDock } from "@/features/ask-assistant";
 import { siteConfig, staticPalette } from "@/shared/config";
@@ -54,10 +54,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${fontSans.variable} ${fontMono.variable} ${fontScript.variable} h-full`}
-    >
+    <html lang="en" className={`${fontSans.variable} ${fontMono.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <MotionProvider>
           {children}

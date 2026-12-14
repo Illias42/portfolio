@@ -10,21 +10,17 @@ import { SeaCanvas } from "./sea-canvas";
 import styles from "./experience.module.css";
 
 export function Experience() {
-  const { id, label, index } = sections.experience;
+  const { id, label } = sections.experience;
   return (
     <section id={id} className={styles.block} aria-labelledby="experience-title">
       <SeaCanvas className={styles.sea} />
       <div className={styles.section}>
-        <SectionHeader label={label} index={index} />
+        <SectionHeader label={label} />
         <RevealGroup className={styles.intro}>
           <RevealItem>
             <h2 id="experience-title" className={styles.statement}>
-              <span className={styles.line}>
-                5+ years building <span className={styles.soft}>production</span>
-              </span>{" "}
-              <span className={styles.line}>
-                software <span className={styles.soft}>end to end.</span>
-              </span>
+              <span className={styles.line}>5+ years owning backend</span>{" "}
+              <span className={styles.line}>systems, design to production.</span>
             </h2>
           </RevealItem>
         </RevealGroup>
@@ -44,7 +40,11 @@ export function Experience() {
                     {role.title}
                     {role.current && <span className={styles.srOnly}> (current)</span>}
                   </p>
-                  <p className={styles.summary}>{role.summary}</p>
+                  <ul className={styles.highlights}>
+                    {role.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                   {role.openSource && (
                     <div className={styles.openSource}>
                       <p className={styles.openSourceLabel}>Open source</p>

@@ -29,12 +29,8 @@
   --section-line: var(--color-dune-line);
 }
 
-.eyebrow,
-.number,
-.linkLabel,
-.focus {
+.eyebrow {
   font-family: var(--font-mono);
-  text-transform: uppercase;
 }
 
 .layout {
@@ -46,9 +42,9 @@
 }
 
 .eyebrow {
-  font-size: clamp(13px, 0.95vw, 16px);
-  letter-spacing: 0.14em;
-  color: var(--color-dune);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--color-foreground);
 }
 .statement {
   margin-top: clamp(20px, 2vw, 32px);
@@ -66,40 +62,6 @@
 .line {
   display: block;
 }
-.soft {
-  color: var(--color-earth);
-}
-
-.signOff {
-  position: relative;
-  margin-top: clamp(40px, 4.4vw, 80px);
-  padding-bottom: clamp(24px, 3vw, 56px);
-}
-.script {
-  width: max-content;
-  font-family: var(--font-script);
-  font-size: clamp(36px, 3.6vw, 66px);
-  line-height: 1.08;
-  color: var(--color-umber);
-  transform: rotate(-6deg);
-  transform-origin: left top;
-}
-.scriptFirst,
-.scriptSecond {
-  display: block;
-}
-.scriptSecond {
-  padding-left: 1.55em;
-}
-.flourish {
-  display: block;
-  width: clamp(160px, 15.4vw, 270px);
-  margin: clamp(-56px, -3vw, -20px) 0 0 clamp(150px, 15vw, 262px);
-  overflow: visible;
-  stroke: var(--color-umber);
-  stroke-width: 1.4px;
-  stroke-linecap: round;
-}
 
 .links {
   align-self: start;
@@ -107,14 +69,7 @@
   padding-right: clamp(0px, 6.5vw, 120px);
 }
 .row {
-  display: grid;
-  grid-template-columns: clamp(40px, 3.1vw, 52px) minmax(0, 1fr);
-  align-items: center;
-}
-.number {
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  color: var(--color-dune);
+  display: block;
 }
 .link {
   position: relative;
@@ -127,12 +82,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-left: clamp(20px, 1.8vw, 30px);
 }
 .linkLabel {
-  font-size: clamp(15px, 1.05vw, 18px);
+  font-size: clamp(20px, 1.6vw, 28px);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: -0.02em;
   transition: transform var(--duration-link) var(--link-ease);
 }
 .arrow {
@@ -177,30 +131,10 @@
   outline-offset: 4px;
 }
 
-.footer {
-  width: min(100%, 33rem);
-  margin-top: auto;
-}
-.footerRule {
-  display: block;
-  height: 1px;
-  background: var(--color-dune-line);
-  transform-origin: left center;
-}
-.focus {
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: 8px;
-  padding-top: clamp(16px, 1.4vw, 22px);
-  font-size: clamp(11px, 0.8vw, 13px);
-  letter-spacing: 0.1em;
-  color: var(--color-dune);
-}
-.focus > span {
-  white-space: nowrap;
-}
-.slash {
-  margin-inline: clamp(14px, 1.9vw, 32px);
+.languages {
+  margin-top: clamp(20px, 2vw, 32px);
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .srOnly {
@@ -244,9 +178,6 @@
     margin-top: 40px;
     padding-right: 0;
   }
-  .footer {
-    margin-top: 72px;
-  }
 }
 
 @media (max-width: 560px) {
@@ -254,22 +185,9 @@
     --wall-h: 1.33;
   }
   .eyebrow {
-    font-size: 11px;
+    font-size: 12px;
   }
   .statement {
     font-size: clamp(46px, 13.4vw, 64px);
-  }
-  .script {
-    font-size: clamp(28px, 8vw, 40px);
-  }
-  .flourish {
-    width: 150px;
-    margin-left: 34%;
-  }
-  .focus {
-    font-size: 10px;
-  }
-  .slash {
-    margin-inline: 10px;
   }
 }

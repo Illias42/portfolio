@@ -7,24 +7,14 @@
   --palette-accent: #ac602e;
   --palette-earth: #866044;
   --palette-line: #d8d8cd;
-  --palette-photo: #ded7bf;
-  --palette-caption: #f4f2ebe8;
-  --palette-ocean: #174f54;
   --palette-deep-ocean: #0b292d;
   --palette-sun: #f4b83f;
   --palette-warm: #e6a76f;
   --palette-white: #faf9f5;
   --palette-haze: #d8d4c4;
-  --palette-coast: #98a9a5;
-  --palette-sun-haze: #f4b83f29;
   --duration-micro: 240ms;
   --duration-reveal: 700ms;
-  --palette-work-paper: #f3f0e8;
-  --palette-work-ink: #101615;
-  --palette-work-secondary: #5e6764;
   --palette-water-highlight: #dde9e7;
-  --palette-water-aqua: #b8d8d4;
-  --palette-water-accent: #3c9991;
   --palette-signal: #e9a83a;
   --color-pearl-ivory: #d8d3c7;
   --palette-ceramic: #d9d4c8;
@@ -66,16 +56,14 @@
 }
 
 @theme inline {
-  --color-work-foreground: var(--palette-work-ink);
-  --color-work-secondary: var(--palette-work-secondary);
-  --color-work-background: var(--palette-work-paper);
+  --color-work-foreground: var(--palette-ink);
+  --color-work-secondary: var(--palette-smoke);
+  --color-work-background: var(--palette-paper);
   --color-work-card: var(--palette-work-card);
   --color-backdrop: var(--palette-backdrop);
   --radius-card: 16px;
   --radius-case: 22px;
   --color-water-highlight: var(--palette-water-highlight);
-  --color-water-aqua: var(--palette-water-aqua);
-  --color-water-accent: var(--palette-water-accent);
   --color-signal: var(--palette-signal);
   --color-ceramic: var(--palette-ceramic);
   --color-nacre: var(--palette-nacre);
@@ -88,16 +76,11 @@
   --color-accent: var(--palette-accent);
   --color-earth: var(--palette-earth);
   --color-line: var(--palette-line);
-  --color-photo: var(--palette-photo);
-  --color-caption: var(--palette-caption);
-  --color-ocean: var(--palette-ocean);
   --color-deep-ocean: var(--palette-deep-ocean);
   --color-sun: var(--palette-sun);
   --color-warm: var(--palette-warm);
   --color-white: var(--palette-white);
   --color-haze: var(--palette-haze);
-  --color-coast: var(--palette-coast);
-  --color-sun-haze: var(--palette-sun-haze);
   --color-night: var(--palette-night);
   --color-night-text: var(--palette-night-text);
   --color-night-muted: var(--palette-night-muted);
@@ -111,7 +94,6 @@
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
-  --font-script: var(--font-script), cursive;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -122,11 +104,6 @@
     @apply bg-background text-foreground antialiased;
     color-scheme: light;
     scroll-behavior: smooth;
-    scrollbar-width: none;
-  }
-
-  html::-webkit-scrollbar {
-    display: none;
   }
 
   body {

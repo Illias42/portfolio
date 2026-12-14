@@ -1,13 +1,6 @@
 const ease = {
   outExpo: [0.16, 1, 0.3, 1],
   inOutQuart: [0.76, 0, 0.24, 1],
-  write: [0.45, 0.05, 0.35, 1],
-} as const;
-
-export const heroMotion = {
-  ease: ease.outExpo,
-  micro: 0.3,
-  arrowDuration: 2,
 } as const;
 
 export const caseMotion = {
@@ -30,15 +23,6 @@ export const revealMotion = {
   rise: 1.1,
   rule: 1.4,
   amount: 0.3,
-} as const;
-
-export const contactMotion = {
-  ease: ease.outExpo,
-  write: 1.9,
-  writeDelay: 0.6,
-  writeEase: ease.write,
-  underline: 0.8,
-  amount: 0.35,
 } as const;
 
 export const assistantMotion = {

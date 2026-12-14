@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Permanent_Marker } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
 export const fontSans = Geist({
   subsets: ["latin"],
@@ -10,12 +10,4 @@ export const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
-});
-
-export const fontScript = Permanent_Marker({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-script",
-  display: "swap",
-  preload: false,
 });

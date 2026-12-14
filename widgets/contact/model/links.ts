@@ -12,9 +12,9 @@ export interface ContactLink {
 export const contactLinks: readonly ContactLink[] = [
   {
     id: "email",
-    label: "Email",
+    label: siteConfig.email.replace("mailto:", ""),
     href: siteConfig.email,
-    destination: siteConfig.email.replace("mailto:", ""),
+    destination: "send an email",
   },
   {
     id: "linkedin",
@@ -38,5 +38,3 @@ export const contactLinks: readonly ContactLink[] = [
     download: true,
   },
 ];
-
-export const contactFocus = ["Backend", "Full-stack", "Product engineering"] as const;

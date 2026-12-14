@@ -10,7 +10,6 @@ export function SeaCanvas({ className }: { className?: string }) {
       <Image
         src="/images/experience-coast-natural.webp"
         alt=""
-        unoptimized
         fill
         sizes="100vw"
         className={styles.image}

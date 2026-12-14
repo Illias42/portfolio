@@ -1,8 +1,8 @@
 export const sections = {
-  work: { id: "selected-work", label: "Selected work", nav: "Work", index: 1 },
-  experience: { id: "experience", label: "Experience", nav: "Experience", index: 2 },
-  capabilities: { id: "capabilities", label: "Capabilities", nav: "Capabilities", index: 3 },
-  contact: { id: "contact", label: "Contact", nav: "Contact", index: 4 },
+  work: { id: "selected-work", label: "Selected work", nav: "Work" },
+  experience: { id: "experience", label: "Experience", nav: "Experience" },
+  capabilities: { id: "capabilities", label: "Capabilities", nav: "Capabilities" },
+  contact: { id: "contact", label: "Contact", nav: "Contact" },
 } as const;
 
 export const sectionOrder = [

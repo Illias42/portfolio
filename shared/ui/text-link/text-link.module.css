@@ -2,13 +2,12 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   width: fit-content;
-  padding: 6px 0 9px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  padding: 6px 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   text-decoration: none;
   color: inherit;
   white-space: nowrap;
@@ -33,7 +32,7 @@
   transition: transform var(--duration-link) var(--ease-out-expo);
 }
 .arrow {
-  font-size: 12px;
+  font-size: 13px;
   transition: transform var(--duration-link) var(--ease-out-expo);
 }
 .link:hover .rule,
