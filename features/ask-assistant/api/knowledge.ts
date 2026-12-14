@@ -25,6 +25,7 @@ export function getExperienceFacts() {
   return roles.map((role) => ({
     company: role.company,
     title: role.title,
+    promotion: role.promotion,
     period: role.period.label,
     current: role.current,
     domains: role.domains,
@@ -99,7 +100,7 @@ export function portfolioDigest(): string {
     "",
     ...roles.map(
       (role) =>
-        `- ${role.title}, ${role.company} (${role.period.label}) — ${role.domains.join(", ")}. ${role.summary}${role.openSource ? ` Open source: ${role.openSource.project} (${role.openSource.href}) — ${role.openSource.summary}` : ""}`,
+        `- ${role.title}, ${role.company} (${role.period.label}) — ${role.domains.join(", ")}. ${role.promotion ? `${role.promotion}. ` : ""}${role.summary}${role.openSource ? ` Open source: ${role.openSource.project} (${role.openSource.href}) — ${role.openSource.summary}` : ""}`,
     ),
     "",
     "## Case studies",

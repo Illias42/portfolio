@@ -3,6 +3,7 @@ export interface Role {
   period: { start: string; end: string; label: string };
   company: string;
   title: string;
+  promotion?: string;
   domains: readonly string[];
   summary: string;
   highlights: readonly string[];
@@ -16,6 +17,7 @@ export const roles: readonly Role[] = [
     period: { start: "2024-01", end: "", label: "Jan 2024 – Present" },
     company: "Kevych Solutions",
     title: "Senior Full-Stack Engineer",
+    promotion: "Promoted from Full-Stack Engineer in Sep 2025",
     domains: ["Telecom", "Mobility", "IoT", "Healthcare", "ERP"],
     summary:
       "Architected a telecom provisioning platform for ~1M users and led backend work across mobility, IoT and analytics, plus React and Next.js admin and self-service dashboards. Owns production operations (microservices, CI/CD, monitoring), defines architecture standards and mentors 3 backend engineers.",

@@ -40,6 +40,7 @@ export function Experience() {
                     {role.title}
                     {role.current && <span className={styles.srOnly}> (current)</span>}
                   </p>
+                  {role.promotion && <p className={styles.promotion}>{role.promotion}</p>}
                   <ul className={styles.highlights}>
                     {role.highlights.map((item) => (
                       <li key={item}>{item}</li>
