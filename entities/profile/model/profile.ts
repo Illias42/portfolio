@@ -11,7 +11,7 @@ export const profile = {
   availability: "Available for new opportunities",
   workAuthorization: "Full right to work in Germany, no visa sponsorship needed",
   focus: ["Senior Backend", "Full-Stack", "Platform Engineering"],
-  languages: ["English (C1)", "German (A2, learning)", "Ukrainian (native)", "Russian (fluent)"],
+  languages: ["English (C1)", "German (A2, learning)", "Ukrainian (native)", "Russian (bilingual)"],
   education: [
     {
       school: "Lviv Polytechnic National University, Ukraine (Anabin H+)",
